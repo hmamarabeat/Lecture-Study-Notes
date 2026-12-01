@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Cairo', sans-serif;
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-line: #E2E8F0;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-primary: #1D4ED8;
+  --color-teal: #0D9488;
+  --color-ok: #15803D;
+  --color-ok-bg: #DCFCE7;
+  --color-bad: #B91C1C;
+  --color-bad-bg: #FEE2E2;
+  --color-warn: #B45309;
+  --color-warn-bg: #FEF3C7;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  html { overflow-x: clip; }
+  body { @apply bg-canvas font-sans text-ink antialiased; background-image: radial-gradient(60rem 28rem at 50% -8rem, rgb(29 78 216 / 0.09), transparent 70%); background-repeat: no-repeat; }
+  html section#ideas, html section#terms, html section#quiz { scroll-margin-top: 13rem; }
+  section[id], div[id], main[id] { scroll-margin-top: 5rem; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors;
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_8px_24px_-12px_rgb(15_23_42/0.10)] sm:p-6; }
+  .icon-box { @apply grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-primary; }
+  .btn-primary { @apply btn bg-primary text-white shadow-md shadow-blue-700/20 hover:bg-blue-800 disabled:opacity-60 disabled:shadow-none; }
+  .btn-secondary { @apply btn border border-line bg-surface text-ink hover:border-primary hover:text-primary disabled:opacity-60; }
+  .btn-ghost { @apply btn text-muted hover:bg-slate-100 hover:text-ink; }
+  .field { @apply w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-base text-ink placeholder:text-slate-500 focus:border-primary; }
+  .section-title { @apply text-lg font-extrabold sm:text-xl; }
+}
+
+.flip { display: grid; perspective: 1000px; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,.7,.3,1); }
+.flip-inner.is-open { transform: rotateY(180deg); }
+.flip-face { @apply flex min-h-44 min-w-0 flex-col items-center justify-center gap-3 rounded-2xl p-4 shadow-sm; grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+.loading-bar { animation: loading 1.3s ease-in-out infinite; }
+@keyframes loading { from { transform: translateX(100%); } to { transform: translateX(-300%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flip-inner { transition: none; }
+  .loading-bar { animation: none; width: 100%; opacity: .5; }
+}
